@@ -1189,48 +1189,84 @@ public class SinhVien {
 }
 
 6. Static keyword:
-
 - Biến static: Biến static thuộc về class chứ không thuộc về bất cứ một đối
 tượng nào của lớp, tức là các đối tượng của lớp sẽ chung biến static này.
 
-public class SinhVien {
-    private String maSinhVien;
-    private String hoTen;
-    private double gpa;
-    private static int count = 0;                           //
-    SinhVien(String maSinhVien, String hoTen, double gpa){
-        ++count;
-        this.maSinhVien = maSinhVien;
-        this.hoTen = hoTen;
-        this.gpa = gpa;
-    }
-    public int getCount(){
-        return count;
-    }
-}
-public class Main {
-    public static void main(String[] args) {
-        SinhVien s = new SinhVien("123", "Teo", 3.2);
-        SinhVien t = new SinhVien("124", "Ti", 3.5);
-        System.out.println(s.getCount());
-        System.out.println(t.getCount());
+Ví dụ:
+class Student {
+    String name;
+    static String school = "High School";       // Thuộc tính chung cho mọi học sinh
+
+    Student(String name) {
+        this.name = name;
     }
 }
 
-- Ngoài biến static ta còn hàm static, hàm static sẽ thuộc về class, bạn có thể gọi
-hàm static mà không cần thông qua đối tượng cụ thể của lớp. Hàm static có thể
-gọi thông qua tên lớp. Tuy nhiên bạn không thể sử dụng các thuộc tính, phương
-thức không phải static bên trong hàm static
+public class Main {
+    public static void main(String[] args) {
+        Student s1 = new Student("Alice");
+        Student s2 = new Student("Bob");
+        
+        // Thay đổi giá trị biến static
+        Student.school = "University";
+        
+        System.out.println("Trường của s1: " + s1.school);          // In ra: University
+        System.out.println("Trường của s2: " + s2.school);          // In ra: University
+    }           
+}
+
++ Phương thức static: Có thể gọi trực tiếp thông qua tên lớp (TenLop.tenPhuongThuc()) 
+mà không cần khởi tạo đối tượng bằng từ khóa new. Thường dùng làm các hàm tiện ích 
+(như Math.max(), Math.sqrt()).
+
+Ví dụ:
+class Student {
+    static int totalStudents = 0; 
+    String name; 
+
+    Student(String name) {
+        this.name = name;
+        totalStudents++; 
+    }
+
+    static void printTotal() {
+        System.out.println("Tổng số học sinh: " + totalStudents);
+    }
+}
 
 public class Main {
     public static void main(String[] args) {
-        SinhVien s = new SinhVien("123", "Teo", 3.2);
-        SinhVien t = new SinhVien("124", "Ti", 3.5);
-        System.out.println(s.getCount());
-        System.out.println(t.getCount());
-        System.out.println(SinhVien.getCount());
+        Student s1 = new Student("Alice");
+        Student s2 = new Student("Bob");
+
+        Student.printTotal();           // Kết quả: 2
     }
-} 
+}
+
+7. Final keyword
+- Mục đích của final là khóa chặt một thành phần, không cho phép thay đổi, ghi đè, hoặc 
+kế thừa sau khi đã được định nghĩa.
+
++ Biến final (Hằng số): Biến chỉ được gán giá trị một lần duy nhất. Khi đã gán, không thể 
+thay đổi được nữa.
+
++ Phương thức final: Phương thức này không thể bị ghi đè (override) bởi các lớp con. 
+Điều này giúp bảo vệ các logic cốt lõi của lớp cha không bị làm sai lệch.
+
++ Lớp final: Lớp này không thể bị kế thừa (extends) bởi bất kỳ lớp nào khác. 
+(Ví dụ: class String trong Java là một lớp final).
+
+Ví dụ:
+// Lớp final: Không cho phép class khác kế thừa
+final class CoreSystem {
+    // Biến final: Hằng số
+    final double VERSION = 1.0; 
+
+    // Phương thức final: Không cho phép lớp con định nghĩa lại 
+    final void boot() {
+        System.out.println("Đang khởi động hệ thống lõi bản " + VERSION);
+    }
+}
 
 ------------------------------------------------------------------------------------------
 * KẾ THỪA INHERITANCE
@@ -2014,7 +2050,7 @@ public static void main(String[] args) {
 }
 
 3. Finally:
-Câulệnh bêntrong finally luôn được thực thi cho dù có xảy ra ngoại lệ hay không.
+Câu lệnh bên trong finally luôn được thực thi cho dù có xảy ra ngoại lệ hay không.
 
 Ví dụ 1:
 public static void main(String[] args) {
