@@ -890,19 +890,18 @@ public class Main {
     }
 }
 
-- Chuyển xâu thành số và ngược lại:
-Trong Java để chuyển số thành xâu kí tự bạn chỉ cần cộng với 1 xâu
-rỗng, còn chuyển từ xâu thành số có thể sử dụng các hàm parse của lớp
-Integer, Long...
+- Hàm valueOf(): giúp chuyển đổi dữ liệu từ kiểu này sang kiểu khác 
+(hoặc tạo đối tượng từ dữ liệu thô)
 
-public class Main {
-    public static void main(String[] args) {
-        int n = 2804;
-        String s = "" + n;
-        System.out.println(s);
-        System.out.println(Integer.parseInt(s));
-    }
-}
++ Chuyển xâu thành số: String -> số
+    String s = "1234";
+    int n = Integer.valueOf(s);
+    long l = Long.valueOf(s);
+
++ Chuyển số thành xâu: Số -> string
+    int n = 2804;
+    String s = String.valueOf(n);
+
 
 - Bài toán số lớn:
 Khi gặp bài toán mà số lượng chữ số của số đầu bài cho lên tới hàng
@@ -1192,13 +1191,19 @@ public class SinhVien {
 - Biến static: Biến static thuộc về class chứ không thuộc về bất cứ một đối
 tượng nào của lớp, tức là các đối tượng của lớp sẽ chung biến static này.
 
-Ví dụ:
-class Student {
-    String name;
-    static String school = "High School";       // Thuộc tính chung cho mọi học sinh
-
-    Student(String name) {
-        this.name = name;
+public class SinhVien {
+    private String maSinhVien;
+    private String hoTen;
+    private double gpa;
+    private static int count = 0;                           //
+    SinhVien(String maSinhVien, String hoTen, double gpa){
+        ++count;
+        this.maSinhVien = maSinhVien;
+        this.hoTen = hoTen;
+        this.gpa = gpa;
+    }
+    public int getCount(){
+        return count;
     }
 }
 
@@ -2190,3 +2195,32 @@ public class FileWriterExample {
         }
     }
 }
+
+-------------------------------------------------------------------------------------------
+* Tùy thuộc vào kiểu dữ liệu của mảng, việc sử dụng constructor (từ khóa new) 
+khi khởi tạo các phần tử cụ thể sẽ khác nhau:
+
+- Mảng kiểu đối tượng (Reference types / Objects): Đúng, nếu bạn muốn tạo mới 
+phần tử ngay lúc khởi tạo mảng, bạn phải dùng từ khóa new và gọi constructor. 
+Bạn đang tạo ra các đối tượng thực sự trong bộ nhớ để xếp vào mảng.
+Animal[] animals = {
+    new Dog("Milu"), 
+    new Cat("Tom")
+};
+
+- Truyền biến đã có sẵn vào mảng đối tượng: Nếu các đối tượng đã được khởi tạo 
+từ trước, bạn chỉ cần đưa tên biến (tham chiếu) vào mảng mà không cần gọi lại 
+constructor.
+Dog d1 = new Dog("Milu");
+Cat c1 = new Cat("Tom");
+Animal[] animals = {d1, c1}; 
+
+- Mảng kiểu nguyên thủy (Primitive types): Đối với các kiểu như int, double, 
+char, boolean, bạn chỉ cần truyền trực tiếp giá trị (literal) vì chúng không 
+phải là đối tượng. Không có constructor nào ở đây cả.
+int[] numbers = {1, 2, 3, 4};
+char[] vowels = {'a', 'e', 'i', 'o', 'u'};
+
+- Ngoại lệ với kiểu String: Mặc dù String là một đối tượng, Java hỗ trợ gán 
+chuỗi trực tiếp (String literal) mà không bắt buộc phải viết new String(...).
+String[] names = {"An", "Bình", "Cường"};
