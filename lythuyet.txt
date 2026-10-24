@@ -68,24 +68,28 @@ java.util.
 Ví dụ:
     Scanner sc = new Scanner(System.in);
 
-    System.out.print("Nhập một số nguyên: ");
     int a = sc.nextInt();                   // Đọc số nguyên (int)
 
-    System.out.print("Nhập một số thực: ");
     double b = sc.nextDouble();             // Đọc số thực (double)
 
     // LƯU Ý QUAN TRỌNG: Xóa bộ nhớ đệm
     sc.nextLine(); 
-    System.out.print("Nhập họ và tên: ");
-    String name = sc.nextLine();            // Đọc toàn bộ một dòng chữ 
-                                            (bao gồm cả dấu cách)
+    String fullname = sc.nextLine();            // Đọc toàn bộ một dòng chữ 
+                                                (bao gồm cả dấu cách)
+    String firstname =sc.next();            // đọc một từ (dừng lại khi gặp 
+                                            khoảng trắng, tab, hoặc xuống dòng)
+
     sc.close();                             // Đóng Scanner khi không dùng nữa để
                                             giải phóng bộ nhớ
   
--> Lỗi "trôi lệnh" thường gặp: Khi bạn dùng các hàm đọc số như nextInt(), nextDouble(), 
-chúng chỉ lấy con số mà để lại ký tự Enter \n trong bộ đệm. Nếu gọi ngay nextLine() 
-sau đó, nó sẽ đọc trúng ký tự Enter này và kết thúc ngay lập tức. 
-Cần gọi một lệnh sc.nextLine() trống ở giữa để "ăn" ký tự Enter thừa đó.
+
+- Phân biệt sc.next() và sc.nextLine():
+
++ sc.next(): Chỉ đọc một từ đơn (dừng lại khi gặp khoảng trắng, tab, hoặc xuống dòng).
+Không bị nuốt dòng trống thừa từ lệnh trước.
+
++ sc.nextLine(): Đọc nguyên cả dòng (chỉ dừng lại khi gặp phím Enter / \n). Dễ bị 
+"trôi lệnh" nếu đứng ngay sau nextInt(), nextDouble()
 
 -------------------------------------------------------------------------------------------
 * Các hàm trong thư viện Math
@@ -739,6 +743,7 @@ String s = "hello";
 s = s.replace('l', 'p');
 System.out.println(s);      // In ra "heppo"
 
+-------------------------------------------
 + Hàm equals(): dùng để so sánh tính tương đương về mặt nội dung giữa hai đối tượng, 
 thay vì so sánh địa chỉ ô nhớ.
 
@@ -748,6 +753,7 @@ String s2 = new String("Java");
 System.out.println(s1 == s2);      // false 
 System.out.println(s1.equals(s2));  // true 
 
+-------------------------------------------
 + Hàm length(): Trả về số kí tự trong xâu
 
 public class Main {
@@ -756,7 +762,7 @@ public class Main {
         System.out.println(s.length());
     }
 } 
-
+-------------------------------------------
 + Hàm charAt(): String tương tự như mảng, chỉ số bắt đầu từ 0, hàm charAt(index) 
 trả về kí tự ở chỉ số index
 
@@ -768,7 +774,7 @@ public class Main {
         }
     }
 }
-
+-------------------------------------------
 + Hàm toUpperCase(): Trả về xâu ở dạng in hoa, hàm này không thay đổi xâu ban đầu
 public class Main {
     public static void main(String[] args) {
@@ -778,7 +784,7 @@ public class Main {
         System.out.println(t);
     }
 }
-
+-------------------------------------------
 Hàm toLowerCase(): Trả về xâu ở dạng in thường, hàm này không thay đổi xâu ban đầu
 public class Main {
     public static void main(String[] args) {
@@ -788,7 +794,7 @@ public class Main {
         System.out.println(t);
     }
 }
-
+-------------------------------------------
 + Hàm concat(): nối xâu kí tự khác vào cuối xâu hiện tại, bạn có thể sử dụng 
 toán tử + để làm chức năng tương tự.
 
@@ -802,10 +808,10 @@ public class Main {
         System.out.println(ts);
     }
 }
-
+-------------------------------------------
 + Hàm compareTo() so sánh 2 xâu theo thứ tự từ điển, nếu 2 xâu bằng nhau trả về 0, 
 trả về số âm nếu xâu hiện tại nhỏ hơn xâu cần so sánh, ngược lại trả về số dương.
-
+-------------------------------------------
 + Hàm compareToIgnoreCase() sẽ bỏ qua in hoa in thường khi so sánh.
 
 public class Main {
@@ -816,7 +822,7 @@ public class Main {
         System.out.println(s.compareToIgnoreCase(t));
     }
 }
-
+-------------------------------------------
 + Hàm substring(): trả về xâu con 
 public class Main {
     public static void main(String[] args) {
@@ -825,7 +831,7 @@ public class Main {
         System.out.println(s.subSequence(5, 7));
     }
 }
-
+-------------------------------------------
 + Hàm contains(): Kiểm tra sự tồn tại của xâu con
 public class Main {
     public static void main(String[] args) {
@@ -833,7 +839,7 @@ public class Main {
         System.out.println(s.contains("28tech"));
     }
 }
-
+-------------------------------------------
 - Tách các từ trong xâu:
 Cách 1: Sử dụng hàm split và regex
 Để tách các từ trong xâu theo dấu cách ta sử dụng hàm 
@@ -859,7 +865,7 @@ public class Main {
         }
     }
 }
-
+-------------------------------------------
 - Để kiểm tra loại kí tự hay chuyển đổi in hoa in thường các bạn sử dụng 
 lớp Character.
 
@@ -867,12 +873,13 @@ lớp Character.
 + bool isLowerCase (char c) Kiểm tra chữ in thường
 + bool isUpperCase(char c) Kiểm tra in hoa
 + bool isAlphabetic(char c) Kiểm tra chữ cái
-+ char toLower(char c) Chuyển thành chữ in thường
-• Có thể dùng với String, ko cần truyền tham số 
-+ char toUpper(char c) Chuyển thành chữ in hoa
+
++ char c = Character.toLowerCase(char b) Chuyển thành chữ in thường
 • Có thể dùng với String, ko cần truyền tham số 
 
-+ Hàm chuyển xâu thành in thường:
++ char c = Character.toUpperCase(char b) Chuyển thành chữ in hoa
+• Có thể dùng với String, ko cần truyền tham số 
+
 public class Main {
     public static void main(String[] args) {
         String s = "java 28tech C++ 28tech.com.vn";
@@ -889,7 +896,7 @@ public class Main {
         System.out.println(digit + " " + lower + " " + upper + " " + special);
     }
 }
-
+-------------------------------------------
 - Chuyển xâu thành số và ngược lại:
 Trong Java để chuyển số thành xâu kí tự bạn chỉ cần cộng với 1 xâu
 rỗng, còn chuyển từ xâu thành số có thể sử dụng các hàm parse của lớp
@@ -903,7 +910,7 @@ public class Main {
         System.out.println(Integer.parseInt(s));
     }
 }
-
+-------------------------------------------
 - Bài toán số lớn:
 Khi gặp bài toán mà số lượng chữ số của số đầu bài cho lên tới hàng
 nghìn chữ số thì các bạn không thể dùng int hay long để lưu. Trong
@@ -920,7 +927,7 @@ public class Main {
         System.out.println(sum);
     }
 }
-
+-------------------------------------------
 - Lớp BigInteger: Trong Java bạn có thể xử lý số nguyên lớn bằng lớp BigInteger
 
 public class Main {
@@ -935,7 +942,7 @@ public class Main {
         System.out.println(num1.divide(num2));
     }
 } 
-
+-------------------------------------------
 - Các bài toán liên quan tới tần suất xuất hiện của kí tự trong xâu:
 + Bài toán: Đếm số lần xuất hiện của các kí tự trong xâu sau đó liệt kê theo 
 thứ tự từ điển tăng dần
@@ -1216,21 +1223,24 @@ public class Main {
 }
 
 + Phương thức static: Có thể gọi trực tiếp thông qua tên lớp (TenLop.tenPhuongThuc()) 
-mà không cần khởi tạo đối tượng bằng từ khóa new. Thường dùng làm các hàm tiện ích 
-(như Math.max(), Math.sqrt()).
+mà không cần khởi tạo đối tượng bằng từ khóa new.
 
 Ví dụ:
 class Student {
-    static int totalStudents = 0; 
+    static int total = 0; 
     String name; 
 
     Student(String name) {
         this.name = name;
-        totalStudents++; 
+        total++; 
+    }
+
+    static void setTotal(int total){
+        Student.total = total;          //hàm setter với static 
     }
 
     static void printTotal() {
-        System.out.println("Tổng số học sinh: " + totalStudents);
+        System.out.println("Tổng số học sinh: " + total);
     }
 }
 
