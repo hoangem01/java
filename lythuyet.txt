@@ -2234,3 +2234,38 @@ char[] vowels = {'a', 'e', 'i', 'o', 'u'};
 - Ngoại lệ với kiểu String: Mặc dù String là một đối tượng, Java hỗ trợ gán 
 chuỗi trực tiếp (String literal) mà không bắt buộc phải viết new String(...).
 String[] names = {"An", "Bình", "Cường"};
+
+-------------------------------------------------------------------------------------------
+* Truyền một tham số vào hàm
+
+1. Đối với Kiểu nguyên thủy (Primitive Types: int, float, boolean...)
+
+Bản chất: Hàm tạo ra một bản sao chứa giá trị thực tế của số hoặc chuỗi đó 
+(ví dụ: copy số 5 thành một số 5 khác).
+
+Kết quả: Biến gốc chắc chắn không bị thay đổi. Mọi phép tính cộng, trừ, nhân, chia hay 
+gán giá trị mới trong hàm chỉ tác động lên bản sao.
+
+2. Đối với Kiểu tham chiếu (Reference Types: Object, Array, List...) - Trường hợp sửa 
+thuộc tính
+
+Bản chất: Biến không chứa bản thân dữ liệu mà chứa "địa chỉ bộ nhớ" trỏ tới dữ liệu đó. 
+Hàm tạo ra một bản sao của cái địa chỉ này. Do đó, cả bản sao trong hàm và biến gốc ngoài 
+hàm đều dùng chung một chìa khóa mở chung một căn phòng dữ liệu.
+
+Thao tác: Bạn can thiệp vào các thành phần bên trong (ví dụ: nguoi_dung.tuoi = 25, 
+mang_so[0] = 99).
+
+Kết quả: Đối tượng/Mảng gốc bị thay đổi, vì bạn đang trực tiếp sửa đổi dữ liệu bên trong
+căn phòng chung đó.
+
+3. Đối với Kiểu tham chiếu (Reference Types) - Trường hợp gán mới hoàn toàn
+
+Bản chất: Vẫn là copy địa chỉ bộ nhớ như trường hợp 2.
+
+Thao tác: Bạn gán trực tiếp biến tham số thành một đối tượng hoặc mảng hoàn toàn mới 
+(ví dụ: nguoi_dung = new User(), mang_so = [1, 2, 3]).
+
+Kết quả: Đối tượng/Mảng gốc không bị thay đổi. Phép gán này chỉ làm bản sao trong hàm vứt 
+bỏ địa chỉ cũ để trỏ sang một căn phòng mới tinh. Biến gốc bên ngoài vẫn giữ địa chỉ cũ 
+và dữ liệu cũ của nó không hề bị ảnh hưởng.
