@@ -841,24 +841,31 @@ public class Main {
 }
 -------------------------------------------
 - Tách các từ trong xâu:
+
 Cách 1: Sử dụng hàm split và regex
-Để tách các từ trong xâu theo dấu cách ta sử dụng hàm 
+- Để tách các từ trong xâu theo dấu cách ta sử dụng hàm 
 split, hàm này trả về 1 mảng chứa các từ trong xâu
 
-public class Main {
-    public static void main(String[] args) {
-        String s = "java 28tech C++ 28tech.com.vn";
-        String[] arr = s.split("\\s+");
-        for(String x : arr){
-            System.out.println(x);
-        }
-    }
-}
+- Tách chuỗi loại bỏ khoảng trắng thừa: 
+
+Ví dụ:
+String s = "  Java    C++ \t Python  ";
+String[] arr = s.trim().split("\\s+");      // Trả về: ["Java", "C++", "Python"]
+
+- Tách chuỗi bằng ký tự đặc biệt: 
+Ví dụ:
+String ip = "192.168.1.1";
+String[] dung = ip.split("\\.");            // Trả về ["192", "168", "1", "1"]
 
 Cách 2: Sử dụng lớp StringTokenizer
+
+- Nếu bạn chỉ truyền duy nhất chuỗi gốc vào, nó sẽ tự động dùng các khoảng trắng 
+(dấu cách, dấu tab, dấu xuống dòng) làm điểm cắt
+
 public class Main {
     public static void main(String[] args) {
         String s = "java 28tech C++ 28tech.com.vn";
+
         StringTokenizer st = new StringTokenizer(s);
         while(st.hasMoreTokens()){
             System.out.println(st.nextToken());
@@ -989,11 +996,11 @@ public class Main {
 String trong Java không thể thay đổi một khi nó đã được khai báo, để sử
 dụng các hàm như chèn, xóa, thêm kí tự ta có thể sử dụng lớp StringBuilder.
 
-+ Chuẩn hóa tên:
+- Chuẩn hóa tên:
 public class Main {
     public static void main(String[] args) {
         String s = "NgUYEN ThUY liNh";
-        StringBuilder sb = new StringBuilder("");
+        StringBuilder sb = new StringBuilder();
         String[] arr = s.split("\\s+");
         for(String x : arr){
             sb.append(Character.toUpperCase(x.charAt(0)));
@@ -1007,17 +1014,48 @@ public class Main {
     }
 }
 
+- Chuẩn hóa ngày tháng năm: 
+
+public static String chuanHoaNgaySinh(String s) {
+    String s = "2/2/2002";
+    StringBuilder sb = new StringBuilder(s);
+
+    if (sb.indexOf("/") == 1) {
+        sb.insert(0, "0");
+    }
+    
+    if (sb.lastIndexOf("/") == 4) {
+        sb.insert(3, "0");
+    }
+    
+    return sb.toString();
+}
+
 + append(...): Nối thêm dữ liệu (chuỗi, số, boolean...) vào cuối.
 sb.append(" Java");
 
 + insert(offset, ...): Chèn dữ liệu vào vị trí index chỉ định.
 sb.insert(0, "Start: ");
 
++ setCharAt(int index, char c): Ghi đè (thay đổi) một ký tự tại vị trí 
+index thành ký tự c mới.
+
 + delete(start, end): Xóa các ký tự từ vị trí start đến end - 1.
 sb.delete(2, 5);
 
++ deleteCharAt(int index): Xóa đúng một ký tự tại vị trí index
+
 + reverse(): Đảo ngược toàn bộ chuỗi ký tự.
 sb.reverse();
+
++ int indexOf(String s): Tìm và trả về vị trí xuất hiện đầu tiên của chuỗi s. 
+Nếu không thấy trả về -1
+
++ lastIndexOf(String s): Tìm và trả về vị trí xuất hiện cuối cùng của chuỗi s
+
++ length(): Trả về độ dài (tổng số ký tự) hiện tại của chuỗi.
+
++ charAt(int index): Trả về ký tự đang nằm ở vị trí index
 
 + toString(): Chuyển đổi đối tượng StringBuilder thành String bất biến.
 String result = sb.toString();
@@ -2238,20 +2276,18 @@ String[] names = {"An", "Bình", "Cường"};
 -------------------------------------------------------------------------------------------
 * Truyền một tham số vào hàm
 
-1. Đối với Kiểu nguyên thủy (Primitive Types: int, float, boolean...)
+1. Đối với Kiểu nguyên thủy (int, float, boolean...)
 
 Bản chất: Hàm tạo ra một bản sao chứa giá trị thực tế của số hoặc chuỗi đó 
-(ví dụ: copy số 5 thành một số 5 khác).
 
-Kết quả: Biến gốc chắc chắn không bị thay đổi. Mọi phép tính cộng, trừ, nhân, chia hay 
-gán giá trị mới trong hàm chỉ tác động lên bản sao.
+Kết quả: Biến gốc chắc chắn không bị thay đổi. 
 
-2. Đối với Kiểu tham chiếu (Reference Types: Object, Array, List...) - Trường hợp sửa 
-thuộc tính
+2. Đối với Kiểu tham chiếu (Object, Array, List...) 
 
-Bản chất: Biến không chứa bản thân dữ liệu mà chứa "địa chỉ bộ nhớ" trỏ tới dữ liệu đó. 
-Hàm tạo ra một bản sao của cái địa chỉ này. Do đó, cả bản sao trong hàm và biến gốc ngoài 
-hàm đều dùng chung một chìa khóa mở chung một căn phòng dữ liệu.
+- Trường hợp sửa thuộc tính:
+
+Bản chất: Hàm tạo ra một bản sao "địa chỉ bộ nhớ" của dữ liệu này. Do đó, cả bản sao 
+trong hàm và biến gốc ngoài hàm đều dùng chung một chìa khóa mở chung một căn phòng dữ liệu.
 
 Thao tác: Bạn can thiệp vào các thành phần bên trong (ví dụ: nguoi_dung.tuoi = 25, 
 mang_so[0] = 99).
@@ -2259,7 +2295,7 @@ mang_so[0] = 99).
 Kết quả: Đối tượng/Mảng gốc bị thay đổi, vì bạn đang trực tiếp sửa đổi dữ liệu bên trong
 căn phòng chung đó.
 
-3. Đối với Kiểu tham chiếu (Reference Types) - Trường hợp gán mới hoàn toàn
+- Trường hợp gán mới hoàn toàn:
 
 Bản chất: Vẫn là copy địa chỉ bộ nhớ như trường hợp 2.
 
