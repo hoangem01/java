@@ -23,7 +23,7 @@
 + (java.time.format.*) lấy công cụ định dạng: DateTimeFormatter (để in ngày tháng 
 theo kiểu "dd/MM/yyyy").
 -------------------------------------------------------------------------------------------
-* Các lệnh in dữ liệu ra màn hình:
+# Các lệnh in dữ liệu ra màn hình:
 
 - System.out.print("text");: In chuỗi ra màn hình và giữ con trỏ chuột ở lại 
 trên cùng dòng đó.
@@ -62,26 +62,29 @@ System.out.printf("Pi với 2 số thập phân: %.2f\n", pi); // In ra: 3.14
 System.out.printf("Pi với 4 số thập phân: %.4f\n", pi); // In ra: 3.1416
 
 -------------------------------------------------------------------------------------------
-* Nhập dữ liệu (Input)
+# Nhập dữ liệu (Input)
 Cách đơn giản và phổ biến nhất trong Java là sử dụng class Scanner thuộc thư viện 
 java.util.
 Ví dụ:
+```java
     Scanner sc = new Scanner(System.in);
 
     int a = sc.nextInt();                   // Đọc số nguyên (int)
 
     double b = sc.nextDouble();             // Đọc số thực (double)
 
-    // LƯU Ý QUAN TRỌNG: Xóa bộ nhớ đệm
-    sc.nextLine(); 
-    String fullname = sc.nextLine();            // Đọc toàn bộ một dòng chữ 
-                                                (bao gồm cả dấu cách)
-    String firstname =sc.next();            // đọc một từ (dừng lại khi gặp 
+    String c = sc.next();                   // đọc một từ (dừng lại khi gặp 
                                             khoảng trắng, tab, hoặc xuống dòng)
+
+    // Xóa bộ nhớ đệm
+    sc.nextLine(); 
+
+    String fullname = sc.nextLine();            // Đọc toàn bộ một dòng chữ 
+                                                (bao gồm cả dấu cách)           
 
     sc.close();                             // Đóng Scanner khi không dùng nữa để
                                             giải phóng bộ nhớ
-  
+```
 
 - Phân biệt sc.next() và sc.nextLine():
 
@@ -91,8 +94,8 @@ Không bị nuốt dòng trống thừa từ lệnh trước.
 + sc.nextLine(): Đọc nguyên cả dòng (chỉ dừng lại khi gặp phím Enter / \n). Dễ bị 
 "trôi lệnh" nếu đứng ngay sau nextInt(), nextDouble()
 
--------------------------------------------------------------------------------------------
-* Các hàm trong thư viện Math
+---
+# Các hàm trong thư viện Math
 - Thư viện java.lang.Math được tích hợp sẵn (không cần import) và chứa các phương thức 
 tĩnh (static) dùng để tính toán toán học. Bạn gọi hàm trực tiếp thông qua tên lớp Math.
              
@@ -107,8 +110,9 @@ tĩnh (static) dùng để tính toán toán học. Bạn gọi hàm trực ti�
 
 -> Hằng số hữu ích: Math.PI trả về giá trị số Pi ~ 3.14159265. Tất cả các hàm như pow
 hay sqrt đều trả về kiểu double
--------------------------------------------------------------------------------------------
-* Kiểu dữ liệu (Data type):
+---
+# Kiểu dữ liệu (Data type):
+
 💡 Ngôn ngữ lập trình Java cung cấp các kiểu dữ liệu để biểu diễn dữ liệu kiểu số nguyên,   
 số thực, ký tự, đúng sai, xâu ký tự...
 
@@ -124,6 +128,7 @@ boolean	            1 byte	                Lưu giá trị true (đúng) hoặc 
 
 
 Ví dụ về khai báo biến:
+```java
 public class Main {
     public static void main(String[] args) {
         int banKinh = 100;
@@ -134,9 +139,11 @@ public class Main {
         char kiTu = '@';
     }
 }
+```
 
 
 Hiển thị giá trị của biến số thực với độ chính xác cho trước:
+```java
 public class Main {
     public static void main(String[] args) {
         float chuVi = 3.18238f;
@@ -145,13 +152,14 @@ public class Main {
         System.out.printf("%.10f\n", dienTich);
     }
 }
+```
 -------------------------------------------------------------------------------------------
-* Kiểu int (Primitive) và Integer (Wrapper)Trong Java, mọi thứ đều là Đối tượng 
+# Kiểu int (Primitive) và Integer (Wrapper)Trong Java, mọi thứ đều là Đối tượng 
 (Object), ngoại trừ 8 kiểu dữ liệu nguyên thủy (primitive) để tối ưu hiệu suất. 
 Integer chính là lớp "đóng gói" (wrapper) của int biến nó thành một đối tượng.
 
 -------------------------------------------------------------------------------------------
-* Mảng 1 chiều (Array)
+# Mảng 1 chiều (Array)
 
 - Kích thước cố định: Một khi đã khởi tạo, không thể thay đổi số lượng phần tử của mảng.
 - Kiểu dữ liệu đồng nhất: Tất cả phần tử trong mảng phải có cùng một kiểu dữ liệu.
@@ -164,6 +172,7 @@ int[] arr1 = new int[5]; // Các phần tử mặc định là 0
 Cách 2: Khai báo và gán sẵn giá trị
 int[] arr2 = {10, 20, 30, 40, 50}; 
 
+```java
 // Duyệt mảng (Nhập/Xuất):
     Scanner sc = new Scanner(System.in);
     System.out.print("Nhập số phần tử: ");
@@ -179,9 +188,9 @@ int[] arr2 = {10, 20, 30, 40, 50};
     for (int item : a) {
         System.out.print(item + " ");
     }
-
+```
 ---------------------------------------------
-* Arrays.sort và Comparator
+# Arrays.sort và Comparator
 
 - Arrays.sort là một hàm tĩnh (static) trong thư viện java.util.
 Arrays dùng để sắp xếp các phần tử trong mảng. Mặc định, hàm này sẽ sắp xếp theo chiều 
@@ -194,7 +203,7 @@ Comparator là một interface cho phép bạn tự định nghĩa lại cách s
 + Lưu ý cực kỳ quan trọng: Bạn không thể dùng Comparator cho mảng kiểu nguyên thủy 
 (như int[], double[]). Bạn bắt buộc phải dùng mảng kiểu đối tượng 
 (như Integer[], Double[], String[]).
-
+```java
 public class Main {
     public static void main(String[] args) {
         int[] arrAsc = {5, 2, 8, 1};
@@ -206,7 +215,7 @@ public class Main {
         Arrays.sort(arrDesc, (a, b) -> b - a); 
     }
 }
-
+```
 + int: Không thể dùng trong ArrayList<int>, không có hàm nào.
 + Integer: Bắt buộc dùng cho ArrayList<Integer>, Có nhiều hàm hỗ trợ.
 
@@ -225,7 +234,7 @@ public class Main {
 
 ---------------------------------------------
 * Mảng 2 chiều:
-
+```java
 // Tạo một mảng 2 chiều:
 int[][] a = new int[n][m];
 
@@ -243,11 +252,13 @@ for (int[] row : numbers) {
     }
     System.out.println();
 }
+```
 -------------------------------------------------------------------------------------------
-* ArrayList: hoạt động như một mảng động có kích thước tự động tăng hoặc giảm khi bạn thêm 
+# ArrayList: hoạt động như một mảng động có kích thước tự động tăng hoặc giảm khi bạn thêm 
 hoặc xóa phần tử. Cho phép chứa giá trị null
 
 - Duyệt ArrayList:
+```java
 public class Main {
     public static void main(String[] args) {
         // 1. KHAI BÁO
@@ -280,7 +291,7 @@ public class Main {
         }
     }
 }
-
+```
 + hàm Thêm phần tử
 add(giá_trị): Thêm một phần tử vào cuối danh sách.
 
@@ -335,44 +346,57 @@ list.sort(list);
 
 - Dùng Lambda Expression: 
 Cú pháp:
-(danh_sách_tham_số) -> thân_biểu_thức
+list.sort((danh_sách_tham_số) -> thân_biểu_thức);
 
 + Được phép dùng Lambda: Integer[], String[], Double[], hoặc mảng chứa các 
 object do bạn tự định nghĩa.
 
 + Báo lỗi biên dịch: int[], double[], char[], long[]
 
-Ví dụ:
-public class Main {
-    public static int tinhTongChuSo(int n) {
-        int sum = 0;
-        n = Math.abs(n);
-        while (n > 0) {
-            sum += n % 10;
-            n /= 10;
-        }
-        return sum;
++ so sánh String:
+```java
+// 1. Tên tăng dần (A -> Z):
+list.sort((s1, s2) -> s1.name.compareTo(s2.name));
+
+// 2. Tên giảm dần (Z -> A):
+list.sort((s1, s2) -> s2.name.compareTo(s1.name));
+
+// 3. Tên không phân biệt HOA - thường:
+list.sort((s1, s2) -> s1.name.compareToIgnoreCase(s2.name));
+```
++ so sánh int:
+```java
+// 1. id tăng dần:
+list.sort((s1, s2) -> Integer.compare(s1.id, s2.id));
+
+// 2. id giảm dần (đảo s2 lên trước):
+list.sort((s1, s2) -> Integer.compare(s2.id, s1.id));
+```
++ So sánh Char:
+```java
+// 1. Grade tăng dần (A -> B -> C):
+list.sort((s1, s2) -> Character.compare(s1.grade, s2.grade));
+
+// 2. Grade giảm dần (C -> B -> A):
+list.sort((s1, s2) -> Character.compare(s2.grade, s1.grade));
+```
++ Sắp xếp kết hợp NHIỀU TIÊU CHÍ: Lambda dùng khối lệnh { ... }
+
+list.sort((a, b) -> {
+    int sumA = TongChuSo(a);
+    int sumB = TongChuSo(b);
+
+    // Tiêu chí 1: Tổng chữ số khác nhau -> Tổng nhỏ hơn đứng trước
+    if (sumA != sumB) {
+        return Integer.compare(sumA, sumB);
     }
 
-    public static void main(String[] args) {
+    // Tiêu chí 2: Tổng chữ số bằng nhau -> Số nhỏ hơn đứng trước
+    return Integer.compare(a, b);
+});
 
-        List<Integer> arr = new ArrayList<>(Arrays.asList(12, 23, 104, 51, 9));
-
-        arr.sort((o1, o2) -> {
-            int tong1 = tinhTongChuSo(o1);
-            int tong2 = tinhTongChuSo(o2);
-            
-            if (tong1 != tong2) {
-                return tong1 - tong2; 
-            }
-            return o2 - o1; 
-        });
-
-        System.out.println(arr);
-    }
-}
 + Hàm toArray(): Trả về mảng chứa các object tương tự như trong array list.
-
+```java
 public static void main(String[] args) {
     List<Integer> arr = new ArrayList<>();
     int a[] = {1, 2, 2, 2, 3, 3, 5};
@@ -382,10 +406,10 @@ public static void main(String[] args) {
     for(Object x: b)
         System.out.print(x + " ");
 }
-
+```
 + Hàm forEach(): Cung cấp một áp dụng hàm nào đó với lần lượt các phần tử 
 trong array list.   
-
+```java
 public static void main(String[] args) {
     int a[] = {1, 2, 2, 2, 3, 3, 5};
     List<Integer> arr = new ArrayList<>();
@@ -394,9 +418,9 @@ public static void main(String[] args) {
     }
     arr.forEach((n) -> System.out.print(n + " "));
 }
-
+```
 -------------------------------------------------------------------------------------------
-* Set: là một interface đại diện cho khái niệm tập hợp toán học
+# Set: là một interface đại diện cho khái niệm tập hợp toán học
 
 Áp dụng set:
 1. Các bài toán liên quan tới việc xóa, thêm, tìm kiếm một phần tử nào đó được thực hiện đi 
@@ -414,7 +438,7 @@ Bạn phải gọi thông qua các lớp triển khai của nó:
     Set<KiểuDữLiệu> tenSet = new TênLớpTriểnKhai<>();
 
 ---------------------------------------------
-* HashSet:
+ # HashSet:
 - Tính chất:
 • HashSet chỉ lưu được các phần tử khác nhau.
 • HashSet được cài đặt bằng bảng băm, vì thế tốc độ tìm kiếm 
@@ -437,7 +461,7 @@ có thể xuất hiện nhiều thứ tự ngẫu nhiên.
 + isEmpty() Trả về true nếu set rỗng, ngược lại trả về false
 
 - Tìm số lượng giá trị khác nhau trong mảng số nguyên:
-
+```java
 public static void main(String[] args) {
     Set<Integer> set1 = new HashSet<>();
     int[] a = {1, 1, 2, 1, 3, 1, 4, 4, 2};
@@ -446,9 +470,9 @@ public static void main(String[] args) {
     }
     System.out.println(set1.size());
 }
-
+```
 - Duyệt set:
-
+```java
 public static void main(String[] args) {
     Set<Integer> set1 = new HashSet<>();
     int[] a = {1, 1, 2, 1, 3, 1, 4, 4, 2};
@@ -459,9 +483,9 @@ public static void main(String[] args) {
         System.out.print(x + " ");
     }
 }
-
+```
 - Kiểm tra sự tồn tại của 1 giá trị trong set:
-
+```java
 public static void main(String[] args) {
     Set<Integer> set1 = new HashSet<>();
     int[] a = {1, 1, 2, 1, 3, 1, 4, 4, 2};
@@ -475,7 +499,7 @@ public static void main(String[] args) {
         System.out.println("NOT FOUND");
     }
 }
-
+```
 ---------------------------------------------
 * LinkedHashSet
 
@@ -493,7 +517,7 @@ kết, vì thế tốc độ tìm kiếm phần tử đạt được là O(1).
 
 - Các hàm và ví dụ của LinkedHashSet tương tự như HashSet, trừ việc
 duyệt các phần tử trong LinkedHashSet có thứ tự
-
+```java
 public static void main(String[] args) {
     HashSet<Integer> set = new LinkedHashSet<>();
     int[] a = {1, 4, 4, 4, 2, 1, 3, 3};
@@ -504,7 +528,7 @@ public static void main(String[] args) {
         System.out.print(x + " ");
     }
 }
-
+```
 ---------------------------------------------
 * TreeSet
 
@@ -519,6 +543,7 @@ tìm kiếm, xóa của TreeSet là LogN.
     TreeSet<dataType> set2 = new TreeSet<>();
 
 - TreeSet có thự tự:
+```java
 public static void main(String[] args) {
     TreeSet<Integer> set = new TreeSet<>();
     int[] a = {1, 4, 4, 4, 2, 1, 3, 3};
@@ -529,7 +554,7 @@ public static void main(String[] args) {
         System.out.print(x + " ");
     }
 }
-
+```
 - Một số hàm thông dụng trong TreeSet:
 
 + floor(x) Trả về phần tử lớn nhất <= x hoặc trả về null nếu không tồn tại
@@ -586,6 +611,7 @@ Khai báo HashMap:
 + replace(x, y) Thay thế cặp phần tử (x, y)
 
 - Duyệt Map:
+```java
 public static void main(String[] args) {
     Scanner sc = new Scanner(System.in);
     HashMap<Integer, Integer> map = new HashMap<>();
@@ -599,7 +625,7 @@ public static void main(String[] args) {
         System.out.println(entry.getKey() + " " + entry.getValue());
     }
 }
-
+```
 + Map.Entry<K, V> giống pair<> trong c++. Nó đại diện cho một cặp key-value
 
 + entrySet(): Trả về kiểu Set<Map.Entry<K, V>>
@@ -613,7 +639,7 @@ Các phương thức chính của Map.Entry:
 không cho phép chỉnh sửa).
 
 - Đếm giá trị khác nhau trong map:
-
+```java
 public static void main(String[] args) {
     Scanner sc = new Scanner(System.in);
     HashMap<Integer, Integer> map = new HashMap<>();
@@ -623,9 +649,9 @@ public static void main(String[] args) {
     }
     System.out.println(map.size());
 }
-
+```
 - Kiểm tra sự tồn tại của nhiều phần tử trong tập hợp:
-
+```java
 public static void main(String[] args) {
     Scanner sc = new Scanner(System.in);
     HashMap<Integer, Integer> map = new HashMap<>();
@@ -641,8 +667,9 @@ public static void main(String[] args) {
         System.out.println("NOT FOUND");
     }
 }
-
+```
 - Đếm tần suất của các giá trị trong mảng:
+```java
 public static void main(String[] args) {
     Scanner sc = new Scanner(System.in);
     HashMap<Integer, Integer> map = new HashMap<>();
@@ -661,7 +688,7 @@ public static void main(String[] args) {
         System.out.println(entry.getKey() + " " + entry.getValue());
     }
 }
-
+```
 ---------------------------------------------
 * LinkedHashMap: được cài đặt bằng bảng băm kết hợp với danh sách liên kết,
 tương tự như map có điều khác biệt là trong LinkedHashMap có thứ tự, key
@@ -672,7 +699,7 @@ phải duy trì các luồng liên kết.
 - Các hàm của LinkedHashMap không có gì khác so với HashMap
 
 - Duyệt LinkedHashMap:
-
+```java
 public static void main(String[] args) {
     Scanner sc = new Scanner(System.in);
     LinkedHashMap<Integer, Integer> map = new LinkedHashMap<>();
@@ -691,7 +718,7 @@ public static void main(String[] args) {
         System.out.println(entry.getKey() + " " + entry.getValue());
     }
 }
-
+```
 ---------------------------------------------
 * TreeMap được cài đặt bằng cây đỏ đen, key trong TreeMap được sắp xếp
 theo thứ tự tăng dần
@@ -1212,6 +1239,7 @@ public class SinhVien {
 }
 
 - Setter():
+```java
 public class SinhVien {
     private String maSinhVien;
     private String hoTen;
@@ -1231,11 +1259,11 @@ public class SinhVien {
         this.gpa = gpa;
     }
 }
-
+```
 6. Static keyword:
 - Biến static: Biến static thuộc về class chứ không thuộc về bất cứ một đối
 tượng nào của lớp, tức là các đối tượng của lớp sẽ chung biến static này.
-
+```java
 public class SinhVien {
     private String maSinhVien;
     private String hoTen;
@@ -1264,11 +1292,12 @@ public class Main {
         System.out.println("Trường của s2: " + s2.school);          // In ra: University
     }           
 }
-
+```
 + Phương thức static: Có thể gọi trực tiếp thông qua tên lớp (TenLop.tenPhuongThuc()) 
 mà không cần khởi tạo đối tượng bằng từ khóa new.
 
 Ví dụ:
+```java
 class Student {
     static int total = 0; 
     String name; 
@@ -1295,7 +1324,7 @@ public class Main {
         Student.printTotal();           // Kết quả: 2
     }
 }
-
+```
 7. Final keyword
 - Mục đích của final là khóa chặt một thành phần, không cho phép thay đổi, ghi đè, hoặc 
 kế thừa sau khi đã được định nghĩa.
@@ -1310,6 +1339,7 @@ thay đổi được nữa.
 (Ví dụ: class String trong Java là một lớp final).
 
 Ví dụ:
+```java
 // Lớp final: Không cho phép class khác kế thừa
 final class CoreSystem {
     // Biến final: Hằng số
@@ -1320,7 +1350,7 @@ final class CoreSystem {
         System.out.println("Đang khởi động hệ thống lõi bản " + VERSION);
     }
 }
-
+```
 ------------------------------------------------------------------------------------------
 * KẾ THỪA INHERITANCE
 
@@ -1349,7 +1379,7 @@ ngoài ra bạn có thể bổ sung thêm thuộc tính và phương thức cầ
 
 - Tuy nhiên nếu các thuộc tính của lớp cha là private bạn cũng ko thể truy cập vào các 
 thuộc tính này từ lớp con. Nếu muốn thì bạn khai báo phạm vi truy cập là protected
-
+```java
 public class Person {
     private String name, birth;
     public Person(String name, String birth){
@@ -1375,7 +1405,7 @@ public class Main {
         System.out.println(s.getName());
     }
 }
-
+```
 2. Từ khóa super:
 - Khi muốn gọi các phương thức của lớp cha tại lớp con ta có thể sử dụng
 từ khóa super
@@ -1405,6 +1435,7 @@ public Student(String lop, double gpa, String name, String birth)
 } 
 
 - Gọi PT toString của lớp cha từ lớp con
+```java
 public class Person {
     private String name, birth;
     public Person(String name, String birth) {
@@ -1429,12 +1460,12 @@ public class Student extends Person{
         return super.toString() + " " + this.lop + " " + String.format("%.2f", this.gpa);
     }
 }
-
+```
 3. Overriding:
 - Ghi đè trong kế thừa là khi ở lớp cha và lớp con có một phương thức giống nhau. 
 Nếu lớp con không ghi đè phương thức này thì phương thức của lớp cha sẽ được gọi 
 khi bạn gọi phương thức này từ đối tượng của lớp con
-
+```java
 public class Person {
     public void greet(){
         System.out.println("Person !");
@@ -1445,12 +1476,12 @@ public class Student extends Person{
         System.out.println("Student !");
     }
 }
-
+```
 4. Các loại kế thừa:
 - Kế thừa đơn (Single Inheritance)
 - Kế thừa nhiều mức (Multi-level Inheritance)
 - Kế thừa thứ bậc (Hierarchical Inheritance)
-
+```java
 public class Person {
     public String name, birth;
     public Person(String name, String birth) {
@@ -1475,7 +1506,7 @@ public class Pupil extends Student{
         this.fatherName = fatherName;
     }
 }
-
+```
 5. Protected: là một trong 4 mức độ truy cập (Access Modifier). Nó được thiết kế chuyên 
 biệt để phục vụ tính kế thừa (Inheritance) trong lập trình hướng đối tượng.
 
@@ -1502,7 +1533,7 @@ Ví dụ: Lớp Student kế thừa từ lớp Person thì tất cả các thự
 đều là thực thể của lớp Person, nhưng ngược lại thì không
 
 Ví dụ: Kế thừa lớp Person và nạp chồng phương thức display():
-
+```java
 public class Person {
     public void display(){
         System.out.println("Person !");
@@ -1537,12 +1568,12 @@ public class Main {
         p3.display();
     }
 }
-
+```
 2. Dynamic Binding:
 - Trong kế thừa nhiều mức (Multilevel Inheritance) một phương thức có thể được ghi đè ở
 nhiều lớp trong chuỗi kế thừa, máy ảo Java (JVM) sẽ quyết định phương thức nào được
 gọi lúc Runtime.
-
+```java
 public class Person {
     public void display(){
         System.out.println("Person !");
@@ -1568,7 +1599,7 @@ public class Main {
         p3.display();
     }
 }
-
+```
 3. Ép kiểu đối tượng và toán tử instanceof:
 - Một biến tham chiếu của đối tượng có thể được ép sang tham chiếu của
 một đối tượng thuộc lớp khác, đây được gọi là ép kiểu đối tượng
@@ -1591,6 +1622,7 @@ phải tự đảm bảo rằng instance của lớp cha là một instance củ
 sinh lỗi ClassCastException. Downcasting được thực hiện bằng Explicit casting
 
 Ví dụ lỗi ClassCastException:
+```java
 public class Main {
     public static void main(String[] args) {
         Person p1 = new Student();                  // upcasting
@@ -1599,13 +1631,13 @@ public class Main {
         Staff s2 = (Staff)p2;                       // ClassCastException               
     }
 }
-
+```
 - Sử dụng toán tử instanceof để tránh phát sinh lỗi:
 + Toán tử instanceof trong Java được sử dụng để kiểm tra xem một đối tượng (object) 
 cụ thể có thực sự là một thể hiện (instance) của một Class, Subclass (lớp con) hay 
 Interface nào đó hay không. Kết quả trả về của toán tử này luôn là một giá trị 
 boolean (true hoặc false).
-
+```java
 public class Main {
     public static void main(String[] args) {
         Person p1 = new Student();                  // upcasting
@@ -1626,7 +1658,7 @@ public class Main {
         }
     }
 }
-
+```
 4. LỚP TRỪU TƯỢNG - ABSTRACT CLASS
 
 Khái niệm và đặc điểm:
@@ -1667,7 +1699,7 @@ Ví dụ: GeometricObject ob1 = new Circle("Red", true, 10);
 Code minh họa:
 
 - Lớp GeometricObject:
-
+```java
 public abstract class GeometricObject {
     private String color;
     private boolean filled;
@@ -1681,9 +1713,9 @@ public abstract class GeometricObject {
     public abstract double getArea();
     public abstract double getPerimeter();
 }
-
+```
 - Lớp Circle:
-
+```java
 public class Circle extends GeometricObject {
     private double radius;
 
@@ -1701,9 +1733,9 @@ public class Circle extends GeometricObject {
     }
 
 }
-
+```
 - Lớp Rectangle:
-
+```java
 public class Rectangle extends GeometricObject {
     private double width, height;
 
@@ -1721,9 +1753,9 @@ public class Rectangle extends GeometricObject {
         return 2 * (this.width + this.height);
     }
 }
-
+```
 - Lớp Main và kết quả:
-
+```java
 public class Main {
     public static boolean equalArea(GeometricObject o1, GeometricObject o2) {
         return o1.getArea() == o2.getArea();
@@ -1742,7 +1774,7 @@ public class Main {
         display(ob2);
     }
 }
-
+```
 OUTPUT:
 false
 314.1592653589793 62.83185307179586
@@ -1781,7 +1813,7 @@ public class X implements InterfaceName {
 Code minh họa:
 
 Ví dụ khai báo cơ bản:
-
+```java
 public interface Edible {
     public abstract String howToEat();
     }
@@ -1793,9 +1825,9 @@ public class Dog implements Edible {
         return "Dog eat";
     }
 }
-
+```
 Ví dụ thực thi chi tiết:
-
+```java
 public interface Drawable {
     public abstract void draw();
 }
@@ -1823,7 +1855,7 @@ public class Main {
     }
 
 }
-
+```
 OUTPUT:
 Drawing circle
 Drawing rectangle
@@ -1834,7 +1866,7 @@ Drawing rectangle
 một lớp có thể cài đặt được nhiều interface cùng lúc.
 
 Code minh họa:
-
+```java
 public interface Flyable {
     public abstract void fly();
 }
@@ -1854,7 +1886,7 @@ public class Bird implements Runable, Flyable {
         System.out.println("Bird can fly");
     }
 }
-
+```
 7. COMPARABLE INTERFACE
 
 Khái niệm và đặc điểm:
@@ -2137,7 +2169,7 @@ OUTPUT
 Finally block is always executed 
 
 -------------------------------------------------------------------------------------------
-* Đọc ghi Files
+# Đọc ghi Files
 
 Xử lý file trong Java được thực hiện thông qua các luồng (Streams). Có hai loại luồng chính:
 
@@ -2176,7 +2208,7 @@ Các hàm phổ biến:
 - Cách dùng Scanner để đọc File
 Sử dụng vòng lặp while(scanner.hasNext()) là kỹ thuật chuẩn để duyệt qua toàn bộ dữ liệu 
 trong file mà không biết trước file có bao nhiêu dòng/từ.
-
+```java
 import java.io*;
 
 public class test {
@@ -2193,7 +2225,7 @@ public class test {
         }
     }
 }
-
+```
 2. FileWriter là một lớp được sử dụng để ghi dữ liệu dạng ký tự (character-oriented) vào một file. 
 
 - Mục đích: Phù hợp nhất để ghi các file văn bản thông thường (.txt, .csv, .json,...). 
@@ -2224,8 +2256,9 @@ Hàm này sẽ tự động gọi flush() trước khi đóng.
 - Cú pháp và Ví dụ thực tế
 Vì thao tác với file có thể xảy ra lỗi (VD: ổ cứng đầy, không có quyền ghi), Java bắt buộc bạn 
 phải xử lý ngoại lệ IOException.
-
+```java
 import java.io.*;
+
 public class FileWriterExample {
     public static void main(String[] args) {
         String data = "Xin chào, đây là nội dung được ghi từ Java!";
@@ -2243,7 +2276,7 @@ public class FileWriterExample {
         }
     }
 }
-
+```
 -------------------------------------------------------------------------------------------
 * Tùy thuộc vào kiểu dữ liệu của mảng, việc sử dụng constructor (từ khóa new) 
 khi khởi tạo các phần tử cụ thể sẽ khác nhau:
