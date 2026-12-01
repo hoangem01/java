@@ -1,47 +1,48 @@
 # Các package có sẵn của thư viện chuẩn Java
 
-1. import java.util.*; Xử lý dữ liệu bao gồm:
+1. `import java.util.*;` Xử lý dữ liệu bao gồm:
 
-    + Nhập xuất cơ bản: Scanner
+    + Nhập xuất cơ bản: `Scanner`
 
-    + Cấu trúc dữ liệu (Collections): ArrayList, List, LinkedList, Map, HashMap, Set.
+    + Cấu trúc dữ liệu (Collections): `ArrayList`, `List`, `LinkedList`, `Map`, `HashMap`, `Set`.
 
-    + Các lớp tiện ích: Arrays, Collections, Comparator, Objects, UUID, Random.
+    + Các lớp tiện ích: `Arrays`, `Collections`, `Comparator`, `Objects`, `UUID`, `Random`.
 
-2. import java.io.*; Xử lý File bao gồm:
+2. `import java.io.*;` Xử lý File bao gồm:
 
-    + Đọc/Ghi cơ bản: File, FileReader, FileWriter.
+    + Đọc/Ghi cơ bản: `File`, `FileReader`, `FileWriter`.
 
-    + Đọc/Ghi hiệu suất cao: BufferedReader, BufferedWriter.
+    + Đọc/Ghi hiệu suất cao: `BufferedReader`, `BufferedWriter`.
 
-    + Bắt lỗi: IOException, FileNotFoundException.
+    + Bắt lỗi: `IOException`, `FileNotFoundException`.
 
-3. import java.time.*; và import java.time.format.*; Xử lý Thời gian bao gồm:
+3. `import java.time.*;` và `import java.time.format.*;` Xử lý Thời gian bao gồm:
 
-    + (java.time.*) lấy các class cốt lõi: LocalDate, LocalTime, LocalDateTime, Period.
+    + `java.time.*` lấy các class cốt lõi: `LocalDate`, `LocalTime`, `LocalDateTime`, `Period`.
     
-    + (java.time.format.*) lấy công cụ định dạng: DateTimeFormatter (để in ngày tháng 
+    + `java.time.format.*` lấy công cụ định dạng: `DateTimeFormatter` (để in ngày tháng 
     theo kiểu "dd/MM/yyyy").
 -------------------------------------------------------------------------------------------
 # Các lệnh in dữ liệu ra màn hình:
 
-- System.out.print("text");: In chuỗi ra màn hình và giữ con trỏ chuột ở lại 
+- `System.out.print("text");`: In chuỗi ra màn hình và giữ con trỏ chuột ở lại 
 trên cùng dòng đó.
 
-- System.out.println("text");: In chuỗi ra màn hình và tự động xuống dòng 
+- `System.out.println("text");`: In chuỗi ra màn hình và tự động xuống dòng 
 (tương đương với việc thêm ký tự \n ở cuối).
 
-- System.out.printf("format", args);: In chuỗi theo định dạng
+- `System.out.printf("format", args);`: In chuỗi theo định dạng
 
 + Các ký tự "giữ chỗ" (Format Specifiers) cơ bản:
-Ký tự        Kiểu dữ liệu tương ứng                     Ví dụ
 
-%d        Số nguyên (byte, short, int, long)           10, -25
-%f        Số thực (float, double)                   3.14159, -0.5
-%s          Chuỗi văn bản (String)                     "Java"
-%c          Một ký tự (char)                            'A'
-%b          Đúng/Sai (boolean)                      true, false
-%n (\n)      Ký tự xuống dòng
+| Ký tự    |     Kiểu dữ liệu tương ứng              |        Ví dụ| 
+| :--- | :---: | ---: |
+| %d      |  Số nguyên (byte, short, int, long)    |       10, -25|
+| %f      |  Số thực (float, double)               |    3.14159, -0.5|
+| %s      |    Chuỗi văn bản (String)              |       "Java"|
+| %c      |    Một ký tự (char)                    |        'A'|
+| %b      |    Đúng/Sai (boolean)                  |    true, false|
+| %n (\n) |     Ký tự xuống dòng                    |               |
 
 Ví dụ:
 ```java
@@ -52,12 +53,14 @@ System.out.println("Tên tôi là " + name + ", năm nay tôi " + age + " tuổi
 
 // Dùng printf 
 System.out.printf("Tên tôi là %s, năm nay tôi %d tuổi.", name, age);
+```
 
 - Định dạng độ chính xác cho số thực (float/double):
-Sử dụng lệnh System.out.printf kết hợp với cú pháp %.nf (trong đó n là số lượng 
+Sử dụng lệnh `System.out.printf` kết hợp với cú pháp `%.nf` (trong đó n là số lượng 
 chữ số thập phân bạn muốn giữ lại). Java sẽ tự động làm tròn số.
 
-Ví dụ:
+*Ví dụ:*
+```java
 double pi = 3.14159265;
 System.out.printf("Pi với 2 số thập phân: %.2f\n", pi); // In ra: 3.14
 System.out.printf("Pi với 4 số thập phân: %.4f\n", pi); // In ra: 3.1416
@@ -87,27 +90,27 @@ Ví dụ:
                                             giải phóng bộ nhớ
 ```
 
-- Phân biệt sc.next() và sc.nextLine():
+- Phân biệt `sc.next()` và `sc.nextLine()`:
 
-+ sc.next(): Chỉ đọc một từ đơn (dừng lại khi gặp khoảng trắng, tab, hoặc xuống dòng).
-Không bị nuốt dòng trống thừa từ lệnh trước.
-
-+ sc.nextLine(): Đọc nguyên cả dòng (chỉ dừng lại khi gặp phím Enter / \n). Dễ bị 
-"trôi lệnh" nếu đứng ngay sau nextInt(), nextDouble()
+    + `sc.next()`: Chỉ đọc một từ đơn (dừng lại khi gặp khoảng trắng, tab, hoặc xuống dòng).
+    Không bị nuốt dòng trống thừa từ lệnh trước.
+    
+    + `sc.nextLine()`: Đọc nguyên cả dòng (chỉ dừng lại khi gặp phím Enter / \n). Dễ bị 
+    "trôi lệnh" nếu đứng ngay sau nextInt(), nextDouble()
 
 ---
 # Các hàm trong thư viện Math
 - Thư viện java.lang.Math được tích hợp sẵn (không cần import) và chứa các phương thức 
 tĩnh (static) dùng để tính toán toán học. Bạn gọi hàm trực tiếp thông qua tên lớp Math.
              
-+ Math.abs(x): Trị tuyệt đối             
-+ Math.pow(a, b): Lũy thừa ($a^b$)          
-+ Math.sqrt(x): Căn bậc 2                 
-+ Math.max(a, b): Trả về số lớn nhất        
-+ Math.min(a, b): Trả về số nhỏ nhất        
-+ Math.round(x ): Làm tròn đến số nguyên gần nhất           //Math.round(3.6)  ->  4
-+ Math.ceil(x): Làm tròn lên                                //Math.ceil(3.1)   ->  4.0
-+ Math.floor(x):  Làm tròn xuống                            //Math.floor(3.9)  ->  3.0
++ `Math.abs(x):` Trị tuyệt đối             
++ `Math.pow(a, b):` Lũy thừa ($a^b$)          
++ `Math.sqrt(x):` Căn bậc 2                 
++ `Math.max(a, b):` Trả về số lớn nhất        
++ `Math.min(a, b):` Trả về số nhỏ nhất        
++ `Math.round(x ):` Làm tròn đến số nguyên gần nhất           //Math.round(3.6)  ->  4
++ `Math.ceil(x):` Làm tròn lên                                //Math.ceil(3.1)   ->  4.0
++ `Math.floor(x):` Làm tròn xuống                            //Math.floor(3.9)  ->  3.0
 
 -> Hằng số hữu ích: Math.PI trả về giá trị số Pi ~ 3.14159265. Tất cả các hàm như pow
 hay sqrt đều trả về kiểu double
