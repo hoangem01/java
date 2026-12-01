@@ -1,27 +1,27 @@
-* Các package có sẵn của thư viện chuẩn Java
+# Các package có sẵn của thư viện chuẩn Java
 
 1. import java.util.*; Xử lý dữ liệu bao gồm:
 
-+ Nhập xuất cơ bản: Scanner
+    + Nhập xuất cơ bản: Scanner
 
-+ Cấu trúc dữ liệu (Collections): ArrayList, List, LinkedList, Map, HashMap, Set.
+    + Cấu trúc dữ liệu (Collections): ArrayList, List, LinkedList, Map, HashMap, Set.
 
-+ Các lớp tiện ích: Arrays, Collections, Comparator, Objects, UUID, Random.
+    + Các lớp tiện ích: Arrays, Collections, Comparator, Objects, UUID, Random.
 
 2. import java.io.*; Xử lý File bao gồm:
 
-+ Đọc/Ghi cơ bản: File, FileReader, FileWriter.
+    + Đọc/Ghi cơ bản: File, FileReader, FileWriter.
 
-+ Đọc/Ghi hiệu suất cao: BufferedReader, BufferedWriter.
+    + Đọc/Ghi hiệu suất cao: BufferedReader, BufferedWriter.
 
-+ Bắt lỗi: IOException, FileNotFoundException.
+    + Bắt lỗi: IOException, FileNotFoundException.
 
 3. import java.time.*; và import java.time.format.*; Xử lý Thời gian bao gồm:
 
-+ (java.time.*) lấy các class cốt lõi: LocalDate, LocalTime, LocalDateTime, Period.
- 
-+ (java.time.format.*) lấy công cụ định dạng: DateTimeFormatter (để in ngày tháng 
-theo kiểu "dd/MM/yyyy").
+    + (java.time.*) lấy các class cốt lõi: LocalDate, LocalTime, LocalDateTime, Period.
+    
+    + (java.time.format.*) lấy công cụ định dạng: DateTimeFormatter (để in ngày tháng 
+    theo kiểu "dd/MM/yyyy").
 -------------------------------------------------------------------------------------------
 # Các lệnh in dữ liệu ra màn hình:
 
@@ -44,6 +44,7 @@ Ký tự        Kiểu dữ liệu tương ứng                     Ví dụ
 %n (\n)      Ký tự xuống dòng
 
 Ví dụ:
+```java
 String name = "Hoang";
 int age = 25;
 // Nối chuỗi bằng println 
@@ -60,7 +61,7 @@ Ví dụ:
 double pi = 3.14159265;
 System.out.printf("Pi với 2 số thập phân: %.2f\n", pi); // In ra: 3.14
 System.out.printf("Pi với 4 số thập phân: %.4f\n", pi); // In ra: 3.1416
-
+```
 -------------------------------------------------------------------------------------------
 # Nhập dữ liệu (Input)
 Cách đơn giản và phổ biến nhất trong Java là sử dụng class Scanner thuộc thư viện 
@@ -985,6 +986,7 @@ tới 255 nên sử dụng mảng đếm có 256 phần tử là có thể đế
 xuất hiện trong xâu.
 
 + Sử dụng mảng:
+```java
 public class Main {
     public static void main(String[] args) {
         String s = "28tech28te";
@@ -999,8 +1001,9 @@ public class Main {
         }
     }
 } 
-
+```
 + Sử dụng map:
+```java
 public class Main {
     public static void main(String[] args) {
         String s = "28tech28te";
@@ -1017,7 +1020,7 @@ public class Main {
         }
     }
 }
-
+```
 ---------------------------------------------
 * Lớp StringBuilder:
 String trong Java không thể thay đổi một khi nó đã được khai báo, để sử
