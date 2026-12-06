@@ -1,7 +1,10 @@
 
-[Tham lam] Cho hai số nguyên dương N và S. Hãy lựa chọn các chữ số phù hợp để tạo 
+## [Tham lam] 
+
+Cho hai số nguyên dương N và S. Hãy lựa chọn các chữ số phù hợp để tạo 
 ra số nhỏ nhất và số lớn nhất có N chữ số sao cho tổng chữ số đúng bằng S.
 
+```java
 public class baitap {
     public static void solve(int n, int s){
         String ma = "";
@@ -49,3 +52,4 @@ public class baitap {
     
     }
 }
+```
