@@ -1034,6 +1034,7 @@ public class Main {
 
 ```java
 public class Main {
+```java
     public static void main(String[] args) {
         String s = "java 28tech C++ 28tech.com.vn";
         int digit = 0, lower = 0, upper = 0, special = 0;
